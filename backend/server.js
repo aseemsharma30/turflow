@@ -180,6 +180,7 @@ const seedData = async () => {
     [
       'Ball N Goal',
       'Gate No. 1, MI Rustle Court, Sector 6, Gomti Nagar, Lucknow',
+      'Lucknow',
       'Multi-sport turf with cricket, football and pickleball slots.',
       1100,
       4.8,
@@ -192,6 +193,7 @@ const seedData = async () => {
     [
       'Elite Sports Arena',
       'A-1/26, Viram Khand 1, Gomti Nagar, Lucknow',
+      'Lucknow',
       'Floodlit turf for evening football and box cricket bookings.',
       1100,
       4.8,
@@ -204,6 +206,7 @@ const seedData = async () => {
     [
       'Players Town',
       'S-524 Vishal Khand, Gomti Nagar, Lucknow',
+      'Lucknow',
       'Compact neighborhood venue with fast booking availability.',
       1100,
       4.7,
@@ -218,19 +221,20 @@ const seedData = async () => {
   for (const venue of starterVenues) {
     await pool.execute(
       `INSERT INTO venues
-        (name, location, description, price, rating, sports, image, gallery, badge, is_featured)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        (name, location, city, description, price, rating, sports, image, gallery, badge, is_featured)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         venue[0],
         venue[1],
         venue[2],
         venue[3],
         venue[4],
-        JSON.stringify(venue[5]),
-        venue[6],
-        JSON.stringify(venue[7]),
-        venue[8],
-        venue[9]
+        venue[5],
+        JSON.stringify(venue[6]),
+        venue[7],
+        JSON.stringify(venue[8]),
+        venue[9],
+        venue[10]
       ]
     );
   }
